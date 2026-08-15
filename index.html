@@ -3,684 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NOIR DRINK — Đồ uống hiện đại</title>
+<title>Drink Shop</title>
 
 <style>
-:root{
-    --orange:#ff6b00;
-    --orange2:#ff8c32;
-    --dark:#111111;
-    --dark2:#1b1b1b;
-    --cream:#fff8f1;
-    --white:#ffffff;
-    --gray:#777;
-    --line:#eeeeee;
-}
-
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#fafafa;
-    color:var(--dark);
+  font-family:Arial,sans-serif;
+  background:#f7f7f7;
+  color:#222;
 }
-
-button,
-input,
-select{
-    font:inherit;
-}
-
-button{
-    cursor:pointer;
-}
-
-/* HEADER */
 
 header{
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:rgba(17,17,17,.96);
-    backdrop-filter:blur(12px);
-    color:white;
-    height:72px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 6%;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:900;
-    letter-spacing:2px;
-}
-
-.logo span{
-    color:var(--orange);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:white;
+  border-bottom:1px solid #eee;
 }
 
 .nav{
-    display:flex;
-    gap:28px;
+  max-width:1200px;
+  margin:auto;
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
 }
 
-.nav a{
-    color:#ddd;
-    text-decoration:none;
-    font-size:14px;
+.logo{
+  font-size:24px;
+  font-weight:800;
 }
 
-.nav a:hover{
-    color:white;
+.logo span{
+  color:#ff6b35;
 }
 
 .cart-btn{
-    border:0;
-    background:var(--orange);
-    color:white;
-    padding:11px 17px;
-    border-radius:30px;
-    font-weight:bold;
+  border:0;
+  background:#ff6b35;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
 }
-
-.cart-btn:hover{
-    background:var(--orange2);
-}
-
-/* HERO */
 
 .hero{
-    min-height:520px;
-    background:
-        radial-gradient(circle at 80% 20%,#ff8c3244,transparent 30%),
-        linear-gradient(120deg,#111,#242424);
-    color:white;
-    display:flex;
-    align-items:center;
-    padding:70px 8%;
-}
-
-.hero-content{
-    max-width:620px;
-}
-
-.badge{
-    display:inline-block;
-    background:#ffffff16;
-    border:1px solid #ffffff25;
-    padding:8px 14px;
-    border-radius:30px;
-    margin-bottom:22px;
-    font-size:13px;
+  max-width:1200px;
+  margin:25px auto;
+  padding:60px 35px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff7b45,#ffb36b);
+  color:white;
 }
 
 .hero h1{
-    font-size:clamp(42px,7vw,76px);
-    line-height:1;
-    margin-bottom:24px;
-}
-
-.hero h1 span{
-    color:var(--orange);
+  font-size:48px;
+  max-width:600px;
+  margin-bottom:15px;
 }
 
 .hero p{
-    color:#cfcfcf;
-    line-height:1.7;
-    font-size:17px;
-    max-width:520px;
+  font-size:18px;
+  margin-bottom:25px;
 }
 
-.hero-actions{
-    margin-top:30px;
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
+.hero button{
+  padding:14px 22px;
+  border:0;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
 }
-
-.primary{
-    border:0;
-    background:var(--orange);
-    color:white;
-    padding:14px 22px;
-    border-radius:12px;
-    font-weight:bold;
-}
-
-.secondary{
-    border:1px solid #ffffff35;
-    background:transparent;
-    color:white;
-    padding:14px 22px;
-    border-radius:12px;
-}
-
-/* MAIN */
 
 .container{
-    width:88%;
-    max-width:1250px;
-    margin:auto;
+  max-width:1200px;
+  margin:35px auto;
+  padding:0 20px;
 }
 
-.section{
-    padding:70px 0;
+.tools{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
 }
 
-.section-title{
-    display:flex;
-    align-items:end;
-    justify-content:space-between;
-    gap:20px;
-    margin-bottom:28px;
-}
-
-.section-title h2{
-    font-size:34px;
-}
-
-.section-title p{
-    color:var(--gray);
-}
-
-/* SEARCH */
-
-.search-box{
-    display:flex;
-    gap:12px;
-    margin-bottom:20px;
-}
-
-.search-box input{
-    width:100%;
-    border:1px solid var(--line);
-    padding:15px 18px;
-    border-radius:14px;
-    outline:none;
-    background:white;
-}
-
-.search-box input:focus{
-    border-color:var(--orange);
-}
-
-/* CATEGORY */
-
-.categories{
-    display:flex;
-    gap:10px;
-    overflow:auto;
-    padding-bottom:8px;
-    margin-bottom:28px;
+.search{
+  flex:1;
+  min-width:230px;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:12px;
 }
 
 .category{
-    border:1px solid #ddd;
-    background:white;
-    padding:10px 18px;
-    border-radius:30px;
-    white-space:nowrap;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  background:white;
 }
-
-.category.active,
-.category:hover{
-    background:var(--dark);
-    color:white;
-    border-color:var(--dark);
-}
-
-/* PRODUCTS */
 
 .products{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:22px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
 }
 
 .product{
-    background:white;
-    border:1px solid #eee;
-    border-radius:20px;
-    overflow:hidden;
-    transition:.25s;
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,.07);
+  transition:.2s;
 }
 
 .product:hover{
-    transform:translateY(-6px);
-    box-shadow:0 18px 40px #00000012;
+  transform:translateY(-4px);
 }
 
 .product-img{
-    height:220px;
-    background:var(--cream);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:100px;
-    position:relative;
-}
-
-.product-tag{
-    position:absolute;
-    top:12px;
-    left:12px;
-    background:var(--orange);
-    color:white;
-    padding:6px 10px;
-    border-radius:20px;
-    font-size:11px;
-    font-weight:bold;
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:70px;
+  background:#fff1e9;
 }
 
 .product-info{
-    padding:18px;
+  padding:18px;
 }
 
 .product-info h3{
-    margin-bottom:8px;
+  margin-bottom:8px;
 }
 
-.product-desc{
-    color:#888;
-    font-size:13px;
-    line-height:1.5;
-    min-height:38px;
-}
-
-.product-bottom{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-top:16px;
+.product-info p{
+  color:#777;
+  font-size:14px;
+  min-height:38px;
 }
 
 .price{
-    font-size:19px;
-    font-weight:900;
-    color:var(--orange);
+  color:#ff5b28;
+  font-size:19px;
+  font-weight:bold;
+  margin:12px 0;
 }
 
-.add-btn{
-    width:38px;
-    height:38px;
-    border:0;
-    border-radius:50%;
-    background:var(--dark);
-    color:white;
-    font-size:22px;
+.add{
+  width:100%;
+  border:0;
+  background:#222;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
 }
 
-.add-btn:hover{
-    background:var(--orange);
+.cart{
+  position:fixed;
+  right:-420px;
+  top:0;
+  width:390px;
+  max-width:95%;
+  height:100vh;
+  background:white;
+  z-index:50;
+  box-shadow:-10px 0 30px rgba(0,0,0,.15);
+  transition:.3s;
+  padding:25px;
+  overflow:auto;
 }
 
-/* FEATURES */
-
-.features{
-    background:var(--cream);
+.cart.open{
+  right:0;
 }
 
-.feature-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.feature{
-    background:white;
-    border-radius:18px;
-    padding:25px;
-}
-
-.feature-icon{
-    font-size:35px;
-    margin-bottom:15px;
-}
-
-.feature p{
-    color:#777;
-    margin-top:8px;
-    line-height:1.5;
-}
-
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:#00000080;
-    z-index:200;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.modal.active{
-    display:flex;
-}
-
-.modal-box{
-    background:white;
-    width:600px;
-    max-width:100%;
-    max-height:90vh;
-    overflow:auto;
-    border-radius:22px;
-    padding:25px;
-}
-
-.modal-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
+.cart-head{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
 }
 
 .close{
-    border:0;
-    background:#eee;
-    width:35px;
-    height:35px;
-    border-radius:50%;
-}
-
-.option{
-    margin:18px 0;
-}
-
-.option h4{
-    margin-bottom:10px;
-}
-
-.option-list{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-}
-
-.option-list button{
-    border:1px solid #ddd;
-    background:white;
-    padding:9px 13px;
-    border-radius:10px;
-}
-
-.option-list button.selected{
-    background:var(--dark);
-    color:white;
-    border-color:var(--dark);
-}
-
-.modal-price{
-    font-size:25px;
-    font-weight:900;
-    color:var(--orange);
-    margin:20px 0;
-}
-
-.full-btn{
-    width:100%;
-    padding:14px;
-    border:0;
-    background:var(--orange);
-    color:white;
-    border-radius:12px;
-    font-weight:bold;
-}
-
-/* CART */
-
-.cart{
-    position:fixed;
-    right:-450px;
-    top:0;
-    height:100vh;
-    width:420px;
-    max-width:95%;
-    background:white;
-    z-index:300;
-    box-shadow:-10px 0 40px #00000025;
-    transition:.3s;
-    display:flex;
-    flex-direction:column;
-}
-
-.cart.active{
-    right:0;
-}
-
-.cart-header{
-    padding:22px;
-    border-bottom:1px solid var(--line);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.cart-items{
-    flex:1;
-    overflow:auto;
-    padding:20px;
-}
-
-.empty{
-    text-align:center;
-    color:#888;
-    padding:60px 20px;
+  border:0;
+  background:#eee;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  cursor:pointer;
 }
 
 .cart-item{
-    display:flex;
-    gap:12px;
-    padding:14px 0;
-    border-bottom:1px solid var(--line);
-}
-
-.cart-icon{
-    width:60px;
-    height:60px;
-    background:var(--cream);
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:30px;
-}
-
-.cart-info{
-    flex:1;
-}
-
-.cart-info h4{
-    margin-bottom:5px;
-}
-
-.cart-info small{
-    color:#888;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px 0;
+  border-bottom:1px solid #eee;
 }
 
 .qty{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    margin-top:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
 }
 
 .qty button{
-    width:25px;
-    height:25px;
-    border:1px solid #ddd;
-    background:white;
-    border-radius:6px;
+  width:27px;
+  height:27px;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
 }
 
-.cart-footer{
-    padding:20px;
-    border-top:1px solid var(--line);
+.total{
+  margin-top:25px;
+  font-size:21px;
+  font-weight:bold;
 }
 
-.subtotal{
-    display:flex;
-    justify-content:space-between;
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:15px;
+.checkout{
+  width:100%;
+  margin-top:15px;
+  padding:14px;
+  border:0;
+  background:#ff6b35;
+  color:white;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-/* CHECKOUT */
-
-.checkout-form{
-    display:none;
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
 
-.checkout-form.active{
-    display:block;
+.modal.show{
+  display:flex;
 }
 
-.form-group{
-    margin-bottom:15px;
+.modal-box{
+  width:500px;
+  max-width:100%;
+  background:white;
+  border-radius:20px;
+  padding:25px;
 }
 
-.form-group label{
-    display:block;
-    margin-bottom:7px;
-    font-size:14px;
-    font-weight:bold;
+.modal-box input,
+.modal-box textarea{
+  width:100%;
+  margin-top:12px;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:10px;
 }
-
-.form-group input,
-.form-group textarea,
-.form-group select{
-    width:100%;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    outline:none;
-}
-
-.form-group textarea{
-    resize:vertical;
-    min-height:80px;
-}
-
-/* FOOTER */
 
 footer{
-    background:#111;
-    color:white;
-    padding:50px 6%;
+  margin-top:60px;
+  padding:35px;
+  text-align:center;
+  background:#222;
+  color:white;
 }
 
-.footer-grid{
-    max-width:1200px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr;
-    gap:40px;
-}
+@media(max-width:600px){
+  .hero h1{
+    font-size:34px;
+  }
 
-footer p{
-    color:#999;
-    line-height:1.6;
-    margin-top:12px;
-}
+  .hero{
+    margin:15px;
+    padding:40px 25px;
+  }
 
-.copyright{
-    text-align:center;
-    color:#777;
-    margin-top:40px;
-    padding-top:25px;
-    border-top:1px solid #ffffff15;
-}
-
-/* TOAST */
-
-.toast{
-    position:fixed;
-    bottom:25px;
-    left:50%;
-    transform:translateX(-50%) translateY(100px);
-    background:#111;
-    color:white;
-    padding:13px 20px;
-    border-radius:30px;
-    z-index:500;
-    transition:.3s;
-}
-
-.toast.show{
-    transform:translateX(-50%) translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px){
-    .products{
-        grid-template-columns:repeat(3,1fr);
-    }
-}
-
-@media(max-width:750px){
-
-    header{
-        padding:0 4%;
-    }
-
-    .nav{
-        display:none;
-    }
-
-    .hero{
-        min-height:500px;
-        padding:60px 6%;
-    }
-
-    .container{
-        width:92%;
-    }
-
-    .products{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .feature-grid{
-        grid-template-columns:1fr;
-    }
-
-    .footer-grid{
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:500px){
-
-    .hero h1{
-        font-size:43px;
-    }
-
-    .products{
-        grid-template-columns:1fr;
-    }
-
-    .product-img{
-        height:250px;
-    }
-
-    .section{
-        padding:50px 0;
-    }
+  .container{
+    padding:0 15px;
+  }
 }
 </style>
 </head>
@@ -688,1361 +304,445 @@ footer p{
 <body>
 
 <header>
-
-    <div class="logo">
-        NOIR<span>.</span>
-    </div>
-
-    <nav class="nav">
-        <a href="#home">Trang chủ</a>
-        <a href="#menu">Menu</a>
-        <a href="#about">Về chúng tôi</a>
-    </nav>
+  <div class="nav">
+    <div class="logo">Drink<span>Shop</span> 🥤</div>
 
     <button class="cart-btn" onclick="openCart()">
-        🛒 <span id="cartCount">0</span>
+      🛒 Giỏ hàng (<span id="cartCount">0</span>)
     </button>
-
+  </div>
 </header>
 
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <div class="badge">
-            ✦ ĐỒ UỐNG TƯƠI MỖI NGÀY
-        </div>
-
-        <h1>
-            Taste the<br>
-            <span>moment.</span>
-        </h1>
-
-        <p>
-            Những ly đồ uống được pha chế từ nguyên liệu
-            chất lượng, mang đến một chút cảm hứng cho
-            mỗi ngày của bạn.
-        </p>
-
-        <div class="hero-actions">
-
-            <a href="#menu">
-                <button class="primary">
-                    Xem menu →
-                </button>
-            </a>
-
-            <button class="secondary" onclick="openCart()">
-                Xem giỏ hàng
-            </button>
-
-        </div>
-
-    </div>
-
+<section class="hero">
+  <h1>Thức uống ngon, giao tận nơi.</h1>
+  <p>Khám phá menu đồ uống và chọn món yêu thích của bạn.</p>
+  <button onclick="document.getElementById('menu').scrollIntoView()">
+    Xem menu →
+  </button>
 </section>
 
-
-<section class="section" id="menu">
-
-<div class="container">
-
-    <div class="section-title">
-
-        <div>
-            <p>MENU CỦA CHÚNG TÔI</p>
-            <h2>Chọn món yêu thích</h2>
-        </div>
-
-    </div>
-
-
-    <div class="search-box">
-
-        <input
-            id="search"
-            type="text"
-            placeholder="🔎 Tìm kiếm đồ uống..."
-            oninput="filterProducts()"
-        >
-
-    </div>
-
-
-    <div class="categories">
-
-        <button
-            class="category active"
-            onclick="setCategory('Tất cả',this)">
-            Tất cả
-        </button>
-
-        <button
-            class="category"
-            onclick="setCategory('Trà sữa',this)">
-            🧋 Trà sữa
-        </button>
-
-        <button
-            class="category"
-            onclick="setCategory('Cà phê',this)">
-            ☕ Cà phê
-        </button>
-
-        <button
-            class="category"
-            onclick="setCategory('Trà',this)">
-            🍵 Trà
-        </button>
-
-        <button
-            class="category"
-            onclick="setCategory('Nước ép',this)">
-            🍊 Nước ép
-        </button>
-
-        <button
-            class="category"
-            onclick="setCategory('Sinh tố',this)">
-            🍓 Sinh tố
-        </button>
-
-    </div>
-
-
-    <div class="products" id="products"></div>
-
-</div>
-
-</section>
-
-
-<section class="section features" id="about">
-
-<div class="container">
-
-    <div class="section-title">
-
-        <div>
-            <p>TẠI SAO CHỌN NOIR?</p>
-            <h2>Đơn giản nhưng khác biệt.</h2>
-        </div>
-
-    </div>
-
-
-    <div class="feature-grid">
-
-        <div class="feature">
-
-            <div class="feature-icon">🥤</div>
-
-            <h3>Nguyên liệu chất lượng</h3>
-
-            <p>
-                Lựa chọn nguyên liệu kỹ càng
-                để mỗi ly đều có hương vị ổn định.
-            </p>
-
-        </div>
-
-
-        <div class="feature">
-
-            <div class="feature-icon">⚡</div>
-
-            <h3>Pha chế nhanh</h3>
-
-            <p>
-                Đặt hàng trực tuyến và nhận đồ uống
-                trong thời gian nhanh chóng.
-            </p>
-
-        </div>
-
-
-        <div class="feature">
-
-            <div class="feature-icon">❤️</div>
-
-            <h3>Làm bằng sự yêu thích</h3>
-
-            <p>
-                Mỗi món uống đều được tạo ra
-                với mong muốn mang lại trải nghiệm tốt.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<footer>
-
-<div class="footer-grid">
-
-    <div>
-
-        <div class="logo">
-            NOIR<span>.</span>
-        </div>
-
-        <p>
-            Đồ uống hiện đại dành cho những
-            khoảnh khắc đáng nhớ.
-        </p>
-
-    </div>
-
-
-    <div>
-
-        <h3>Menu</h3>
-
-        <p>Trà sữa</p>
-        <p>Cà phê</p>
-        <p>Trà trái cây</p>
-        <p>Nước ép</p>
-
-    </div>
-
-
-    <div>
-
-        <h3>Liên hệ</h3>
-
-        <p>📍 Cà Mau</p>
-        <p>📞 0900 000 000</p>
-        <p>✉️ hello@noir.vn</p>
-
-    </div>
-
-</div>
-
-
-<div class="copyright">
-    © 2026 NOIR DRINK. All rights reserved.
-</div>
-
-</footer>
-
-
-<!-- PRODUCT MODAL -->
-
-<div class="modal" id="productModal">
-
-<div class="modal-box">
-
-    <div class="modal-header">
-
-        <h2 id="modalName"></h2>
-
-        <button class="close" onclick="closeProduct()">
-            ✕
-        </button>
-
-    </div>
-
-
-    <p id="modalDescription" style="color:#777;"></p>
-
-
-    <div class="option">
-
-        <h4>Chọn size</h4>
-
-        <div class="option-list">
-
-            <button
-                class="size selected"
-                data-price="0"
-                onclick="selectSize(this)">
-                M
-            </button>
-
-            <button
-                class="size"
-                data-price="7000"
-                onclick="selectSize(this)">
-                L +7K
-            </button>
-
-            <button
-                class="size"
-                data-price="12000"
-                onclick="selectSize(this)">
-                XL +12K
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="option">
-
-        <h4>Topping</h4>
-
-        <div class="option-list">
-
-            <button
-                class="topping"
-                data-price="5000"
-                onclick="toggleTopping(this)">
-                Trân châu +5K
-            </button>
-
-            <button
-                class="topping"
-                data-price="5000"
-                onclick="toggleTopping(this)">
-                Thạch +5K
-            </button>
-
-            <button
-                class="topping"
-                data-price="10000"
-                onclick="toggleTopping(this)">
-                Kem cheese +10K
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="option">
-
-        <h4>Mức đường</h4>
-
-        <div class="option-list">
-
-            <button
-                class="sugar selected"
-                onclick="selectSingle(this,'sugar')">
-                100%
-            </button>
-
-            <button
-                class="sugar"
-                onclick="selectSingle(this,'sugar')">
-                70%
-            </button>
-
-            <button
-                class="sugar"
-                onclick="selectSingle(this,'sugar')">
-                50%
-            </button>
-
-            <button
-                class="sugar"
-                onclick="selectSingle(this,'sugar')">
-                30%
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="option">
-
-        <h4>Lượng đá</h4>
-
-        <div class="option-list">
-
-            <button
-                class="ice selected"
-                onclick="selectSingle(this,'ice')">
-                Bình thường
-            </button>
-
-            <button
-                class="ice"
-                onclick="selectSingle(this,'ice')">
-                Ít đá
-            </button>
-
-            <button
-                class="ice"
-                onclick="selectSingle(this,'ice')">
-                Không đá
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div class="modal-price">
-
-        <span id="modalPrice">0</span>đ
-
-    </div>
-
-
-    <button
-        class="full-btn"
-        onclick="addConfiguredProduct()">
-
-        Thêm vào giỏ hàng
-
-    </button>
-
-</div>
-
-</div>
-
-
-<!-- CART -->
+<main class="container" id="menu">
+
+  <div class="tools">
+    <input
+      class="search"
+      id="search"
+      placeholder="🔎 Tìm đồ uống..."
+      oninput="renderProducts()"
+    >
+
+    <select class="category" id="category" onchange="renderProducts()">
+      <option value="all">Tất cả</option>
+      <option value="trà sữa">Trà sữa</option>
+      <option value="cà phê">Cà phê</option>
+      <option value="trà">Trà</option>
+      <option value="nước">Nước</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+
+</main>
 
 <div class="cart" id="cart">
 
-<div class="cart-header">
-
+  <div class="cart-head">
     <h2>🛒 Giỏ hàng</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
 
-    <button class="close" onclick="closeCart()">
-        ✕
+  <div id="cartItems"></div>
+
+  <div class="total">
+    Tổng: <span id="total">0đ</span>
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    Đặt hàng
+  </button>
+
+</div>
+
+<div class="modal" id="modal">
+
+  <div class="modal-box">
+
+    <h2>📦 Thông tin đặt hàng</h2>
+
+    <input id="name" placeholder="Tên người nhận">
+
+    <input id="phone" placeholder="Số điện thoại">
+
+    <textarea
+      id="address"
+      rows="3"
+      placeholder="Địa chỉ nhận hàng"
+    ></textarea>
+
+    <textarea
+      id="note"
+      rows="2"
+      placeholder="Ghi chú đơn hàng"
+    ></textarea>
+
+    <button class="checkout" onclick="submitOrder()">
+      Xác nhận đặt hàng
     </button>
-
-</div>
-
-
-<div class="cart-items" id="cartItems">
-
-    <div class="empty">
-        🛍️<br><br>
-        Giỏ hàng đang trống
-    </div>
-
-</div>
-
-
-<div class="cart-footer">
-
-    <div class="subtotal">
-
-        <span>Tổng</span>
-
-        <span>
-            <span id="total">0</span>đ
-        </span>
-
-    </div>
-
 
     <button
-        class="full-btn"
-        onclick="showCheckout()">
-
-        Tiến hành đặt hàng
-
+      class="checkout"
+      style="background:#eee;color:#222"
+      onclick="closeModal()"
+    >
+      Hủy
     </button>
 
-</div>
+  </div>
 
 </div>
 
-
-<!-- CHECKOUT -->
-
-<div class="modal" id="checkoutModal">
-
-<div class="modal-box">
-
-    <div class="modal-header">
-
-        <h2>Thông tin đặt hàng</h2>
-
-        <button class="close" onclick="closeCheckout()">
-            ✕
-        </button>
-
-    </div>
-
-
-    <div class="checkout-form active">
-
-        <div class="form-group">
-
-            <label>Họ và tên</label>
-
-            <input
-                id="customerName"
-                placeholder="Nguyễn Văn A">
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Số điện thoại</label>
-
-            <input
-                id="customerPhone"
-                placeholder="09xxxxxxxx">
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Địa chỉ nhận hàng</label>
-
-            <textarea
-                id="customerAddress"
-                placeholder="Nhập địa chỉ giao hàng...">
-            </textarea>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Phương thức thanh toán</label>
-
-            <select id="payment">
-
-                <option>Thanh toán khi nhận hàng</option>
-
-                <option>Chuyển khoản ngân hàng</option>
-
-            </select>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Mã giảm giá</label>
-
-            <input
-                id="coupon"
-                placeholder="Nhập mã giảm giá">
-
-        </div>
-
-
-        <button
-            class="full-btn"
-            onclick="placeOrder()">
-
-            Xác nhận đặt hàng
-
-        </button>
-
-    </div>
-
-</div>
-
-</div>
-
-
-<div class="toast" id="toast"></div>
-
+<footer>
+  <h3>DrinkShop 🥤</h3>
+  <p>Đồ uống ngon mỗi ngày.</p>
+</footer>
 
 <script>
 
 const products = [
 
-{
+  {
     id:1,
-    name:"Trà sữa trân châu",
-    category:"Trà sữa",
+    name:"Trà sữa truyền thống",
+    category:"trà sữa",
     price:30000,
     icon:"🧋",
-    tag:"BEST SELLER",
-    desc:"Trà sữa thơm béo kết hợp trân châu dai mềm."
-},
+    desc:"Trà sữa thơm béo, vị truyền thống."
+  },
 
-{
+  {
     id:2,
-    name:"Matcha Latte",
-    category:"Trà sữa",
-    price:40000,
-    icon:"🍵",
-    tag:"HOT",
-    desc:"Matcha đậm vị kết hợp sữa tươi mịn."
-},
-
-{
-    id:3,
-    name:"Trà đào cam sả",
-    category:"Trà",
+    name:"Trà sữa matcha",
+    category:"trà sữa",
     price:35000,
-    icon:"🍑",
-    tag:"NEW",
-    desc:"Vị đào thanh mát cùng cam và hương sả."
-},
+    icon:"🍵",
+    desc:"Matcha thơm nhẹ, vị thanh."
+  },
 
-{
-    id:4,
-    name:"Trà vải hoa hồng",
-    category:"Trà",
-    price:36000,
-    icon:"🌹",
-    tag:"",
-    desc:"Trà thanh nhẹ kết hợp vải và hương hoa."
-},
-
-{
-    id:5,
+  {
+    id:3,
     name:"Cà phê sữa",
-    category:"Cà phê",
+    category:"cà phê",
     price:28000,
     icon:"☕",
-    tag:"",
-    desc:"Cà phê đậm đà cùng sữa đặc truyền thống."
-},
+    desc:"Cà phê đậm đà kết hợp sữa."
+  },
 
-{
-    id:6,
-    name:"Bạc xỉu",
-    category:"Cà phê",
-    price:30000,
-    icon:"🥛",
-    tag:"",
-    desc:"Vị cà phê nhẹ, nhiều sữa, dễ uống."
-},
-
-{
-    id:7,
-    name:"Americano",
-    category:"Cà phê",
-    price:30000,
+  {
+    id:4,
+    name:"Cà phê đen",
+    category:"cà phê",
+    price:25000,
     icon:"☕",
-    tag:"",
-    desc:"Cà phê espresso pha cùng nước."
-},
+    desc:"Cà phê nguyên chất đậm vị."
+  },
 
-{
-    id:8,
-    name:"Nước ép cam",
-    category:"Nước ép",
-    price:32000,
-    icon:"🍊",
-    tag:"FRESH",
-    desc:"Cam tươi nguyên chất, vị chua ngọt tự nhiên."
-},
-
-{
-    id:9,
-    name:"Nước ép dưa hấu",
-    category:"Nước ép",
+  {
+    id:5,
+    name:"Trà đào",
+    category:"trà",
     price:30000,
-    icon:"🍉",
-    tag:"",
-    desc:"Dưa hấu tươi mát, giải khát."
-},
+    icon:"🍑",
+    desc:"Trà đào thanh mát, thơm dịu."
+  },
 
-{
-    id:10,
-    name:"Sinh tố dâu",
-    category:"Sinh tố",
-    price:38000,
-    icon:"🍓",
-    tag:"HOT",
-    desc:"Dâu tươi xay cùng sữa mịn."
-},
+  {
+    id:6,
+    name:"Trà chanh",
+    category:"trà",
+    price:22000,
+    icon:"🍋",
+    desc:"Chua nhẹ, giải khát."
+  },
 
-{
-    id:11,
-    name:"Sinh tố xoài",
-    category:"Sinh tố",
-    price:37000,
-    icon:"🥭",
-    tag:"",
-    desc:"Xoài chín ngọt tự nhiên xay lạnh."
-},
+  {
+    id:7,
+    name:"Nước cam",
+    category:"nước",
+    price:30000,
+    icon:"🍊",
+    desc:"Nước cam tươi mát."
+  },
 
-{
-    id:12,
-    name:"Sinh tố bơ",
-    category:"Sinh tố",
-    price:40000,
-    icon:"🥑",
-    tag:"",
-    desc:"Bơ béo mịn kết hợp sữa."
-}
+  {
+    id:8,
+    name:"Soda chanh",
+    category:"nước",
+    price:27000,
+    icon:"🥤",
+    desc:"Soda mát lạnh, vị chanh."
+  }
 
 ];
 
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-let cart = [];
-
-let currentCategory = "Tất cả";
-
-let currentProduct = null;
-
-let currentSizePrice = 0;
-
-let toppingPrice = 0;
-
-
-/* RENDER */
+function money(number){
+  return number.toLocaleString("vi-VN") + "đ";
+}
 
 function renderProducts(){
 
-    const search =
-        document.getElementById("search")
-        .value
-        .toLowerCase();
+  const search =
+    document.getElementById("search").value.toLowerCase();
 
-    const list =
-        products.filter(product => {
+  const category =
+    document.getElementById("category").value;
 
-            const categoryOK =
-                currentCategory === "Tất cả" ||
-                product.category === currentCategory;
+  const list = products.filter(p => {
 
-            const searchOK =
-                product.name
-                .toLowerCase()
-                .includes(search);
+    const matchSearch =
+      p.name.toLowerCase().includes(search);
 
-            return categoryOK && searchOK;
+    const matchCategory =
+      category === "all" || p.category === category;
 
-        });
+    return matchSearch && matchCategory;
 
+  });
 
-    const box =
-        document.getElementById("products");
+  document.getElementById("products").innerHTML =
+    list.map(p => `
 
-    box.innerHTML = "";
+      <div class="product">
 
+        <div class="product-img">
+          ${p.icon}
+        </div>
 
-    if(list.length === 0){
+        <div class="product-info">
 
-        box.innerHTML =
-            `<p>Không tìm thấy sản phẩm.</p>`;
+          <h3>${p.name}</h3>
 
-        return;
+          <p>${p.desc}</p>
 
-    }
+          <div class="price">
+            ${money(p.price)}
+          </div>
 
-
-    list.forEach(product => {
-
-        box.innerHTML += `
-
-        <div class="product">
-
-            <div class="product-img">
-
-                ${
-                    product.tag
-                    ?
-                    `<span class="product-tag">
-                        ${product.tag}
-                    </span>`
-                    :
-                    ""
-                }
-
-                ${product.icon}
-
-            </div>
-
-
-            <div class="product-info">
-
-                <h3>
-                    ${product.name}
-                </h3>
-
-                <p class="product-desc">
-                    ${product.desc}
-                </p>
-
-
-                <div class="product-bottom">
-
-                    <div class="price">
-                        ${money(product.price)}đ
-                    </div>
-
-                    <button
-                        class="add-btn"
-                        onclick="openProduct(${product.id})">
-
-                        +
-
-                    </button>
-
-                </div>
-
-            </div>
+          <button class="add" onclick="addCart(${p.id})">
+            + Thêm vào giỏ
+          </button>
 
         </div>
 
-        `;
+      </div>
 
+    `).join("");
+
+}
+
+function addCart(id){
+
+  const item = cart.find(x => x.id === id);
+
+  if(item){
+    item.qty++;
+  }else{
+    cart.push({
+      id:id,
+      qty:1
     });
+  }
+
+  saveCart();
+  renderCart();
+  openCart();
 
 }
 
+function removeCart(id){
 
-/* CATEGORY */
+  cart = cart.filter(x => x.id !== id);
 
-function setCategory(category,button){
-
-    currentCategory = category;
-
-    document
-        .querySelectorAll(".category")
-        .forEach(btn =>
-            btn.classList.remove("active")
-        );
-
-    button.classList.add("active");
-
-    renderProducts();
+  saveCart();
+  renderCart();
 
 }
 
+function changeQty(id, amount){
 
-/* SEARCH */
+  const item = cart.find(x => x.id === id);
 
-function filterProducts(){
+  if(!item) return;
 
-    renderProducts();
+  item.qty += amount;
 
-}
+  if(item.qty <= 0){
+    removeCart(id);
+    return;
+  }
 
-
-/* PRODUCT */
-
-function openProduct(id){
-
-    currentProduct =
-        products.find(p => p.id === id);
-
-    currentSizePrice = 0;
-
-    toppingPrice = 0;
-
-
-    document.getElementById("modalName")
-        .innerText =
-        currentProduct.name;
-
-    document.getElementById("modalDescription")
-        .innerText =
-        currentProduct.desc;
-
-
-    document
-        .querySelectorAll(".size")
-        .forEach((btn,index) => {
-
-            btn.classList.toggle(
-                "selected",
-                index === 0
-            );
-
-        });
-
-
-    document
-        .querySelectorAll(".topping")
-        .forEach(btn =>
-            btn.classList.remove("selected")
-        );
-
-
-    document
-        .querySelectorAll(".sugar")
-        .forEach((btn,index)=>
-            btn.classList.toggle(
-                "selected",
-                index === 0
-            )
-        );
-
-
-    document
-        .querySelectorAll(".ice")
-        .forEach((btn,index)=>
-            btn.classList.toggle(
-                "selected",
-                index === 0
-            )
-        );
-
-
-    updateModalPrice();
-
-    document
-        .getElementById("productModal")
-        .classList.add("active");
+  saveCart();
+  renderCart();
 
 }
 
+function renderCart(){
 
-function closeProduct(){
+  const box = document.getElementById("cartItems");
 
-    document
-        .getElementById("productModal")
-        .classList.remove("active");
+  if(cart.length === 0){
 
-}
+    box.innerHTML =
+      "<p>Giỏ hàng đang trống 🛒</p>";
 
+  }else{
 
-function selectSize(button){
+    box.innerHTML = cart.map(item => {
 
-    document
-        .querySelectorAll(".size")
-        .forEach(btn =>
-            btn.classList.remove("selected")
-        );
+      const p = products.find(x => x.id === item.id);
 
-    button.classList.add("selected");
+      return `
 
-    currentSizePrice =
-        Number(button.dataset.price);
+        <div class="cart-item">
 
-    updateModalPrice();
+          <div>
 
-}
+            <strong>${p.icon} ${p.name}</strong>
 
+            <div>${money(p.price)}</div>
 
-function toggleTopping(button){
+            <div class="qty">
 
-    button.classList.toggle("selected");
+              <button onclick="changeQty(${p.id},-1)">
+                −
+              </button>
 
-    const price =
-        Number(button.dataset.price);
+              <span>${item.qty}</span>
 
-
-    if(button.classList.contains("selected")){
-
-        toppingPrice += price;
-
-    }else{
-
-        toppingPrice -= price;
-
-    }
-
-
-    updateModalPrice();
-
-}
-
-
-function selectSingle(button,type){
-
-    document
-        .querySelectorAll("." + type)
-        .forEach(btn =>
-            btn.classList.remove("selected")
-        );
-
-    button.classList.add("selected");
-
-}
-
-
-function updateModalPrice(){
-
-    const price =
-        currentProduct.price +
-        currentSizePrice +
-        toppingPrice;
-
-    document.getElementById("modalPrice")
-        .innerText =
-        money(price);
-
-}
-
-
-function addConfiguredProduct(){
-
-    const toppings = [];
-
-    document
-        .querySelectorAll(".topping.selected")
-        .forEach(btn =>
-            toppings.push(btn.innerText)
-        );
-
-
-    const size =
-        document
-        .querySelector(".size.selected")
-        .innerText;
-
-
-    const sugar =
-        document
-        .querySelector(".sugar.selected")
-        .innerText;
-
-
-    const ice =
-        document
-        .querySelector(".ice.selected")
-        .innerText;
-
-
-    const item = {
-
-        id:Date.now(),
-
-        productId:currentProduct.id,
-
-        name:currentProduct.name,
-
-        icon:currentProduct.icon,
-
-        price:
-            currentProduct.price +
-            currentSizePrice +
-            toppingPrice,
-
-        size:size,
-
-        toppings:toppings,
-
-        sugar:sugar,
-
-        ice:ice,
-
-        quantity:1
-
-    };
-
-
-    cart.push(item);
-
-    updateCart();
-
-    closeProduct();
-
-    showToast("Đã thêm vào giỏ hàng 🛒");
-
-}
-
-
-/* CART */
-
-function updateCart(){
-
-    const box =
-        document.getElementById("cartItems");
-
-
-    let total = 0;
-
-    let count = 0;
-
-
-    if(cart.length === 0){
-
-        box.innerHTML = `
-
-        <div class="empty">
-
-            🛍️<br><br>
-
-            Giỏ hàng đang trống
-
-        </div>
-
-        `;
-
-    }else{
-
-        box.innerHTML = "";
-
-
-        cart.forEach((item,index)=>{
-
-            total +=
-                item.price *
-                item.quantity;
-
-            count +=
-                item.quantity;
-
-
-            box.innerHTML += `
-
-            <div class="cart-item">
-
-                <div class="cart-icon">
-                    ${item.icon}
-                </div>
-
-
-                <div class="cart-info">
-
-                    <h4>
-                        ${item.name}
-                    </h4>
-
-                    <small>
-                        Size: ${item.size}
-                    </small>
-
-                    <br>
-
-                    <small>
-                        ${item.sugar} đường ·
-                        ${item.ice}
-                    </small>
-
-                    ${
-                        item.toppings.length
-                        ?
-                        `<br>
-                        <small>
-                        ${item.toppings.join(", ")}
-                        </small>`
-                        :
-                        ""
-                    }
-
-
-                    <div class="qty">
-
-                        <button
-                            onclick="changeQty(${index},-1)">
-                            −
-                        </button>
-
-                        <b>
-                            ${item.quantity}
-                        </b>
-
-                        <button
-                            onclick="changeQty(${index},1)">
-                            +
-                        </button>
-
-                        <span>
-                            ${money(
-                                item.price *
-                                item.quantity
-                            )}đ
-                        </span>
-
-                    </div>
-
-                </div>
+              <button onclick="changeQty(${p.id},1)">
+                +
+              </button>
 
             </div>
 
-            `;
+          </div>
 
-        });
+          <button
+            onclick="removeCart(${p.id})"
+            style="border:0;background:none;cursor:pointer"
+          >
+            🗑️
+          </button>
 
-    }
+        </div>
 
+      `;
 
-    document.getElementById("total")
-        .innerText =
-        money(total);
+    }).join("");
 
-    document.getElementById("cartCount")
-        .innerText =
-        count;
+  }
+
+  let total = 0;
+  let count = 0;
+
+  cart.forEach(item => {
+
+    const p = products.find(x => x.id === item.id);
+
+    total += p.price * item.qty;
+    count += item.qty;
+
+  });
+
+  document.getElementById("total").textContent =
+    money(total);
+
+  document.getElementById("cartCount").textContent =
+    count;
 
 }
 
+function saveCart(){
 
-function changeQty(index,change){
-
-    cart[index].quantity += change;
-
-
-    if(cart[index].quantity <= 0){
-
-        cart.splice(index,1);
-
-    }
-
-
-    updateCart();
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
 
 }
-
 
 function openCart(){
 
-    document
-        .getElementById("cart")
-        .classList.add("active");
+  document.getElementById("cart")
+    .classList.add("open");
 
 }
-
 
 function closeCart(){
 
-    document
-        .getElementById("cart")
-        .classList.remove("active");
+  document.getElementById("cart")
+    .classList.remove("open");
 
 }
 
+function checkout(){
 
-/* CHECKOUT */
+  if(cart.length === 0){
 
-function showCheckout(){
+    alert("Giỏ hàng đang trống!");
 
-    if(cart.length === 0){
+    return;
 
-        showToast("Giỏ hàng đang trống!");
+  }
 
-        return;
-
-    }
-
-    closeCart();
-
-    document
-        .getElementById("checkoutModal")
-        .classList.add("active");
+  document.getElementById("modal")
+    .classList.add("show");
 
 }
 
+function closeModal(){
 
-function closeCheckout(){
-
-    document
-        .getElementById("checkoutModal")
-        .classList.remove("active");
+  document.getElementById("modal")
+    .classList.remove("show");
 
 }
 
+function submitOrder(){
 
-function placeOrder(){
+  const name =
+    document.getElementById("name").value.trim();
 
-    const name =
-        document
-        .getElementById("customerName")
-        .value
-        .trim();
+  const phone =
+    document.getElementById("phone").value.trim();
 
+  const address =
+    document.getElementById("address").value.trim();
 
-    const phone =
-        document
-        .getElementById("customerPhone")
-        .value
-        .trim();
+  if(!name || !phone || !address){
 
+    alert("Vui lòng nhập đầy đủ thông tin!");
 
-    const address =
-        document
-        .getElementById("customerAddress")
-        .value
-        .trim();
+    return;
 
+  }
 
-    const coupon =
-        document
-        .getElementById("coupon")
-        .value
-        .trim()
-        .toUpperCase();
+  alert(
+    "Đặt hàng thành công! 🎉\n\n" +
+    "Cảm ơn " + name + " đã đặt hàng."
+  );
 
+  cart = [];
 
-    if(!name || !phone || !address){
-
-        alert(
-            "Vui lòng nhập đầy đủ thông tin."
-        );
-
-        return;
-
-    }
-
-
-    let total = cart.reduce(
-        (sum,item)=>
-            sum +
-            item.price *
-            item.quantity,
-        0
-    );
-
-
-    if(coupon === "DRINK10"){
-
-        total =
-            Math.round(total * .9);
-
-        alert(
-            "Đã áp dụng mã giảm giá 10%!"
-        );
-
-    }
-
-
-    alert(
-
-        "🎉 ĐẶT HÀNG THÀNH CÔNG!\\n\\n" +
-
-        "Khách hàng: " + name + "\\n" +
-
-        "SĐT: " + phone + "\\n\\n" +
-
-        "Tổng tiền: " +
-        money(total) +
-        "đ"
-
-    );
-
-
-    cart = [];
-
-    updateCart();
-
-    closeCheckout();
+  saveCart();
+  renderCart();
+  closeModal();
+  closeCart();
 
 }
-
-
-/* UTIL */
-
-function money(number){
-
-    return Number(number)
-        .toLocaleString("vi-VN");
-
-}
-
-
-function showToast(text){
-
-    const toast =
-        document.getElementById("toast");
-
-    toast.innerText = text;
-
-    toast.classList.add("show");
-
-
-    setTimeout(()=>{
-
-        toast.classList.remove("show");
-
-    },2000);
-
-}
-
 
 renderProducts();
-
-updateCart();
+renderCart();
 
 </script>
 
